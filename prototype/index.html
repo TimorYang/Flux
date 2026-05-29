@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>flux iOS VPN Design</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="showcase" aria-label="flux iOS VPN app design preview">
+      <section class="hero-copy">
+        <span class="eyebrow">iOS VPN Network Utility</span>
+        <h1>flux</h1>
+        <p>
+          以“流动、加速、可信连接”为核心的网络工具。主界面强调一键连接，
+          次级页面承载节点、诊断、规则与安全状态。
+        </p>
+        <div class="brand-strip" aria-label="Design tokens">
+          <span>OLED Navy</span>
+          <span>Aurora Cyan</span>
+          <span>Flux Violet</span>
+        </div>
+      </section>
+
+      <section class="phones" aria-label="iPhone app screens">
+        <article class="phone" aria-label="Home connected screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons"><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="screen screen-home">
+            <header class="top-row">
+              <div class="brand">
+                <img src="./assets/flux_logo_new.png" alt="flux logo" />
+                <div>
+                  <strong>flux</strong>
+                  <span>Secure tunnel</span>
+                </div>
+              </div>
+              <button class="icon-button" aria-label="Open security settings">
+                <span class="sf-symbol sf-symbol--shield" data-sf-symbol="checkmark.shield.fill" aria-hidden="true"></span>
+              </button>
+            </header>
+
+            <section class="connection-card">
+              <div class="orb-wrap status-orb" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="connect-orb">
+                  <span class="orb-light"></span>
+                  <span class="sf-symbol sf-symbol--power flux-power-mark" data-sf-symbol="power.circle.fill" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="connection-copy">
+                <span class="status-pill">已连接 · WireGuard</span>
+                <h2>Tokyo Edge 03</h2>
+                <p>延迟 28 ms，正在保护所有流量</p>
+              </div>
+            </section>
+
+            <section class="speed-grid" aria-label="Connection speed">
+              <div>
+                <span>下载</span>
+                <strong>184.6</strong>
+                <small>Mbps</small>
+              </div>
+              <div>
+                <span>上传</span>
+                <strong>42.1</strong>
+                <small>Mbps</small>
+              </div>
+            </section>
+
+            <section class="route-card">
+              <div>
+                <span class="mini-label">当前策略</span>
+                <h3>智能分流</h3>
+                <p>视频、AI、开发工具自动走高速节点</p>
+              </div>
+              <span class="sf-symbol sf-symbol--route" data-sf-symbol="point.topleft.down.curvedto.point.bottomright.up.fill" aria-hidden="true"></span>
+            </section>
+          </div>
+
+          <section class="mini-control" aria-label="VPN mini controller">
+            <button class="mini-control__body" aria-label="查看当前 VPN 连接详情">
+              <span class="mini-control__art" aria-hidden="true">
+                <img src="./assets/flux_logo_new.png" alt="" />
+              </span>
+              <span class="mini-control__copy">
+                <strong>Tokyo Edge 03</strong>
+                <span>28 ms · Protected</span>
+              </span>
+            </button>
+            <button class="mini-control__power" aria-label="断开 VPN，当前已连接 Tokyo Edge 03">
+              <span class="sf-symbol sf-symbol--power" data-sf-symbol="power" aria-hidden="true"></span>
+            </button>
+          </section>
+
+          <nav class="tab-bar" aria-label="Main tabs">
+            <a class="active" href="#"><span class="sf-symbol sf-symbol--home" data-sf-symbol="house.fill" aria-hidden="true"></span>Home</a>
+            <a href="#"><span class="sf-symbol sf-symbol--nodes" data-sf-symbol="network" aria-hidden="true"></span>Nodes</a>
+            <a href="#"><span class="sf-symbol sf-symbol--tools" data-sf-symbol="wrench.and.screwdriver.fill" aria-hidden="true"></span>Tools</a>
+            <a href="#"><span class="sf-symbol sf-symbol--person" data-sf-symbol="person.crop.circle.fill" aria-hidden="true"></span>Me</a>
+          </nav>
+        </article>
+
+        <article class="phone" aria-label="Node selection screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons"><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="screen">
+            <header class="page-header">
+              <span class="eyebrow">Node Matrix</span>
+              <h2>选择最快出口</h2>
+              <p>按场景、延迟和稳定性排序，保留你的最近选择。</p>
+            </header>
+
+            <div class="segmented" role="tablist" aria-label="Node filters">
+              <button class="selected" role="tab" aria-selected="true">智能</button>
+              <button role="tab">流媒体</button>
+              <button role="tab">开发</button>
+            </div>
+
+            <section class="node-list" aria-label="Available VPN nodes">
+              <article class="node-card selected-node">
+                <div class="node-flag">JP</div>
+                <div class="node-meta">
+                  <strong>Tokyo Edge 03</strong>
+                  <span>28 ms · 98% 稳定</span>
+                </div>
+                <div class="signal-bars"><i></i><i></i><i></i></div>
+              </article>
+              <article class="node-card">
+                <div class="node-flag">SG</div>
+                <div class="node-meta">
+                  <strong>Singapore Core</strong>
+                  <span>46 ms · AI / Dev 优化</span>
+                </div>
+                <div class="signal-bars"><i></i><i></i><i class="dim"></i></div>
+              </article>
+              <article class="node-card">
+                <div class="node-flag">US</div>
+                <div class="node-meta">
+                  <strong>Los Angeles Stream</strong>
+                  <span>122 ms · Streaming Plus</span>
+                </div>
+                <div class="signal-bars"><i></i><i class="dim"></i><i class="dim"></i></div>
+              </article>
+            </section>
+
+            <section class="insight-card">
+              <span class="mini-label">Flux 建议</span>
+              <p>东京节点比你上次连接快 31%，适合今天的主要网络环境。</p>
+            </section>
+          </div>
+
+          <section class="mini-control" aria-label="VPN mini controller">
+            <button class="mini-control__body" aria-label="查看当前 VPN 连接详情">
+              <span class="mini-control__art" aria-hidden="true">
+                <img src="./assets/flux_logo_new.png" alt="" />
+              </span>
+              <span class="mini-control__copy">
+                <strong>Tokyo Edge 03</strong>
+                <span>28 ms · Protected</span>
+              </span>
+            </button>
+            <button class="mini-control__power" aria-label="断开 VPN，当前已连接 Tokyo Edge 03">
+              <span class="sf-symbol sf-symbol--power" data-sf-symbol="power" aria-hidden="true"></span>
+            </button>
+          </section>
+
+          <nav class="tab-bar" aria-label="Main tabs">
+            <a href="#"><span class="sf-symbol sf-symbol--home" data-sf-symbol="house.fill" aria-hidden="true"></span>Home</a>
+            <a class="active" href="#"><span class="sf-symbol sf-symbol--nodes" data-sf-symbol="network" aria-hidden="true"></span>Nodes</a>
+            <a href="#"><span class="sf-symbol sf-symbol--tools" data-sf-symbol="wrench.and.screwdriver.fill" aria-hidden="true"></span>Tools</a>
+            <a href="#"><span class="sf-symbol sf-symbol--person" data-sf-symbol="person.crop.circle.fill" aria-hidden="true"></span>Me</a>
+          </nav>
+        </article>
+
+        <article class="phone" aria-label="Network tools screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons"><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="screen">
+            <header class="page-header">
+              <span class="eyebrow">Network Lab</span>
+              <h2>网络工具箱</h2>
+              <p>把 VPN 从“开关”升级成可观察、可修复的网络控制台。</p>
+            </header>
+
+            <section class="diagnostic-card">
+              <div class="scan-ring" aria-hidden="true"></div>
+              <div>
+                <span class="status-pill">健康度 96</span>
+                <h3>链路清爽</h3>
+                <p>DNS、出口 IP、丢包和 WebRTC 泄漏检测均通过。</p>
+              </div>
+            </section>
+
+            <section class="tool-grid">
+              <button>
+                <span class="sf-symbol sf-symbol--speed" data-sf-symbol="speedometer" aria-hidden="true"></span>
+                Speed Test
+              </button>
+              <button>
+                <span class="sf-symbol sf-symbol--dns" data-sf-symbol="server.rack" aria-hidden="true"></span>
+                DNS Check
+              </button>
+              <button>
+                <span class="sf-symbol sf-symbol--split" data-sf-symbol="slider.horizontal.3" aria-hidden="true"></span>
+                Split Rules
+              </button>
+              <button>
+                <span class="sf-symbol sf-symbol--leak" data-sf-symbol="arrow.up.right.circle.fill" aria-hidden="true"></span>
+                Leak Test
+              </button>
+            </section>
+
+            <section class="log-card">
+              <div><span></span>12:04</div>
+              <p>自动切换到 Tokyo Edge 03，原因：低延迟 + 无丢包。</p>
+            </section>
+          </div>
+
+          <section class="mini-control" aria-label="VPN mini controller">
+            <button class="mini-control__body" aria-label="查看当前 VPN 连接详情">
+              <span class="mini-control__art" aria-hidden="true">
+                <img src="./assets/flux_logo_new.png" alt="" />
+              </span>
+              <span class="mini-control__copy">
+                <strong>Tokyo Edge 03</strong>
+                <span>28 ms · Protected</span>
+              </span>
+            </button>
+            <button class="mini-control__power" aria-label="断开 VPN，当前已连接 Tokyo Edge 03">
+              <span class="sf-symbol sf-symbol--power" data-sf-symbol="power" aria-hidden="true"></span>
+            </button>
+          </section>
+
+          <nav class="tab-bar" aria-label="Main tabs">
+            <a href="#"><span class="sf-symbol sf-symbol--home" data-sf-symbol="house.fill" aria-hidden="true"></span>Home</a>
+            <a href="#"><span class="sf-symbol sf-symbol--nodes" data-sf-symbol="network" aria-hidden="true"></span>Nodes</a>
+            <a class="active" href="#"><span class="sf-symbol sf-symbol--tools" data-sf-symbol="wrench.and.screwdriver.fill" aria-hidden="true"></span>Tools</a>
+            <a href="#"><span class="sf-symbol sf-symbol--person" data-sf-symbol="person.crop.circle.fill" aria-hidden="true"></span>Me</a>
+          </nav>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

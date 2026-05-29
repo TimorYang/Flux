@@ -1,0 +1,79 @@
+name: Multi-Platform Quality
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  lint:
+    name: Lint and Format
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+
+      - name: Install SwiftLint
+        run: |
+          brew install swiftlint@0.57.1
+          echo "$(brew --prefix)/opt/swiftlint@0.57.1/bin" >> $GITHUB_PATH
+
+      - name: Run SwiftLint
+        run: swiftlint lint --strict --config .swiftlint.yml
+
+      - name: Run swift-format lint
+        run: xcrun swift-format lint --recursive Flux/code/Flux
+
+  build:
+    name: Build (${{ matrix.platform }})
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: iOS
+            destination: "generic/platform=iOS Simulator"
+          - platform: tvOS
+            destination: "generic/platform=tvOS Simulator"
+          - platform: macOS
+            destination: "platform=macOS"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+
+      - name: Build ${{ matrix.platform }}
+        run: |
+          xcodebuild \
+            -project Flux/code/Flux.xcodeproj \
+            -scheme Flux \
+            -configuration Debug \
+            -destination '${{ matrix.destination }}' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+  test:
+    name: Test (iOS)
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+
+      - name: Test
+        run: |
+          xcodebuild \
+            -project Flux/code/Flux.xcodeproj \
+            -scheme Flux \
+            -configuration Debug \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            CODE_SIGNING_ALLOWED=NO \
+            test
